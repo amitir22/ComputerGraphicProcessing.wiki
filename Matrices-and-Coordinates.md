@@ -21,7 +21,9 @@ Another question we might be intersted in is:
 
 Let's call such a transformation "change-of-basis", to distinguish it from a transformation-matrix. For example, I'm standing at the origin, with my pose (the orientation of my basis vectors) following the usual right-hand rule. 
 ![From learnopengl.com](https://learnopengl.com/img/getting-started/coordinate_systems_right_handed.png)
-(source: learnopengl.com).  Another person is standing $c_x$ units to the right along the x-axis, with the same orientation (with needed translation). How would he label my points? That is - what matrix do I need to apply to my points, so I would get his labelling? That is - if we highlight a point, and ask him what coordinates he gives it - what would be his answer?
+(source: learnopengl.com).  
+
+Another person is standing $c_x$ units to the right along the x-axis, with the same orientation (with needed translation). How would he label my points? That is - what matrix do I need to apply to my points, so I would get his labelling? That is - if we highlight a point, and ask him what coordinates he gives it - what would be his answer?
 The math is: from my point of view, I compute the transformation-matrix needed to apply to my pose (origin + orientation) so it would transform to his pose. Then, the change-of-basis matrix is the **inverse(!!!)** of that transformation-matrix.  In the example given above, the change-of-basis, from my pose to his, would be:
 $$\begin{pmatrix} 1 & 0 & 0 & -c_x \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} $$
 Let's test this: When I take my origin at $(0,0,0,0)$ and apply the matrix, I would get $(-c_x, 0,0,0)$, which is indeed how **he** would label this point.  
