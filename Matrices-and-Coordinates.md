@@ -7,7 +7,7 @@ A Transformation-matrix answers the question:
 This is intuitive. When we apply a transformation-matrix to a point, we will get the point coordinates after the transformation. I'll give definitions in Homogeneous3D (which is 3x3 matrix).  
 
  1. **Translation**:
- If we want to move a point $c_x$ units to the right, our matrix will be:
+ If we want to move a point $ c_x $ units to the right, our matrix will be:
 $$ \begin{pmatrix} 1 & 0 & 0 & c_x \\ 0 & 1 & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1 \end{pmatrix} $$
  3. **Rotation**: by $\phi$ (radians) counterclockwise along the z-axis:
 $$ \begin{pmatrix} \cos(\phi) & -\sin(\phi) & 0 & 0 \\ \sin(\phi) & \cos(\phi) & 0 & 0 \\ 0 & 0 & 1 & 0 \\ 0 & 0 & 0 & 1\end{pmatrix} $$
