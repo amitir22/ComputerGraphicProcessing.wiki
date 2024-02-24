@@ -26,7 +26,10 @@ struct Vertex {
 vector<Faces> cullBackFaces(vector<Faces> faces, vec3 cameraDir?)
 Now we have a primitive (3D triangle that is inside the viewing volume, and we know its pixel-space coordinates).
 4. Rasterization - "breaking" the primitive to fragments - a list of pixels inside the triangle that we need to draw. This can be done using Edge functions.
+
 For each Fragment:
 5. update Z-buffer if needed.
+
 6. Depth-testing: we use the Z-buffer to test whether this fragment (of this primitive) should be colored. 
-7. fragment shader. This needs to be done in three ways: flat, Gourard, and Phong. Also send object color based on different ways - uniform / non-uniform, etc. 
+
+7. Fragment Shader: Compute fragment color.  This needs to be done in three ways: flat, Gourard, and Phong. Also send object color based on different ways - uniform / non-uniform, etc.  Also deal with different light sources.
